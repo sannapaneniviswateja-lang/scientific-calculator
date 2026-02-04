@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Scientific Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="calculator glass-panel">
+        <div class="header">
+            <label class="switch">
+                <input type="checkbox" id="mode-toggle">
+                <span class="slider round"></span>
+            </label>
+            <span class="mode-label" id="mode-text">Normal</span>
+        </div>
+
+        <div class="display-container">
+            <div class="history" id="history"></div>
+            <div class="current-value" id="display">0</div>
+        </div>
+
+        <div class="keypad-grid">
+            <!-- Scientific Keys (Hidden by default) -->
+            <div class="scientific-keys" id="scientific-keys">
+                <button class="calc-btn sci" onclick="append('sin(')">sin</button>
+                <button class="calc-btn sci" onclick="append('cos(')">cos</button>
+                <button class="calc-btn sci" onclick="append('tan(')">tan</button>
+                <button class="calc-btn sci" onclick="append('log(')">log</button>
+                <button class="calc-btn sci" onclick="append('sqrt(')">√</button>
+                <button class="calc-btn sci" onclick="append('PI')">π</button>
+                <button class="calc-btn sci" onclick="append('(')">(</button>
+                <button class="calc-btn sci" onclick="append(')')">)</button>
+            </div>
+
+            <!-- Standard Keys -->
+            <div class="standard-keys">
+                <button class="calc-btn action span-2" onclick="clearDisplay()">C</button>
+                <button class="calc-btn action" onclick="deleteLast()">DEL</button>
+                <button class="calc-btn operator" onclick="append('/')">÷</button>
+
+                <button class="calc-btn" onclick="append('7')">7</button>
+                <button class="calc-btn" onclick="append('8')">8</button>
+                <button class="calc-btn" onclick="append('9')">9</button>
+                <button class="calc-btn operator" onclick="append('*')">×</button>
+
+                <button class="calc-btn" onclick="append('4')">4</button>
+                <button class="calc-btn" onclick="append('5')">5</button>
+                <button class="calc-btn" onclick="append('6')">6</button>
+                <button class="calc-btn operator" onclick="append('-')">−</button>
+
+                <button class="calc-btn" onclick="append('1')">1</button>
+                <button class="calc-btn" onclick="append('2')">2</button>
+                <button class="calc-btn" onclick="append('3')">3</button>
+                <button class="calc-btn operator" onclick="append('+')">+</button>
+
+                <button class="calc-btn span-2" onclick="append('0')">0</button>
+                <button class="calc-btn" onclick="append('.')">.</button>
+                <button class="calc-btn equal" onclick="calculate()">=</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
